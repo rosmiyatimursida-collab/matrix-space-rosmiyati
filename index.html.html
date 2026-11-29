@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Space — Rosmiyati</title>
+<style>
+:root{--bg:#081126;--panel:#111f3d;--panel2:#17294d;--cyan:#5ce1e6;--purple:#a78bfa;--gold:#ffd166;--white:#eef5ff;--muted:#b8c7df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25366b 0,#101b3b 32%,#081126 75%);color:var(--white);font:16px/1.55 system-ui,Arial,sans-serif}
+header{padding:30px 18px 22px;text-align:center;background:linear-gradient(135deg,#172b58cc,#101632cc);border-bottom:1px solid #45608a}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:.8rem}.hero h1{font-size:clamp(2.3rem,8vw,4.7rem);line-height:1;margin:10px 0;color:white;text-shadow:0 0 24px #5ce1e688}.hero p{max-width:720px;margin:12px auto;color:var(--muted)}
+.identity{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #6683b6;border-radius:999px;background:#0a1734aa;font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow:auto;padding:10px;background:#081126ed;border-bottom:1px solid #283b61}
+nav a{white-space:nowrap;color:var(--white);text-decoration:none;padding:8px 12px;border-radius:9px;background:#17294d;font-size:.9rem}nav a:hover{background:#24517a}
+main{max-width:1050px;margin:auto;padding:18px}.card{background:linear-gradient(145deg,#142548,#101b35);border:1px solid #344c77;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
+h2{color:var(--cyan);margin-top:0}h3{color:#d8caff}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{padding:15px;border-radius:14px;background:#1b3158;border:1px solid #385580}.tile strong{color:var(--gold)}
+button,.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(90deg,#25b8ca,#7668e8);color:#07142c;font-weight:800;cursor:pointer;margin:4px}button:hover{filter:brightness(1.12)}input,select{background:#09152e;color:white;border:1px solid #58729b;border-radius:8px;padding:9px;max-width:100%}
+.matrix{display:inline-grid;gap:5px;padding:10px;border-left:3px solid var(--cyan);border-right:3px solid var(--cyan);margin:8px}.matrix input{width:48px;text-align:center}.result{color:var(--gold);font-weight:800;white-space:pre-wrap}
+.question{padding:12px;background:#1b3158;border-radius:12px;margin:10px 0}.question label{display:block;padding:4px;color:var(--muted)}#feedback{font-weight:800;color:var(--gold)}
+.art-wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.pixel-grid{display:grid;grid-template-columns:repeat(8,27px);gap:3px}.pixel{width:27px;height:27px;border-radius:4px;border:1px solid #60759a;background:#142548;cursor:pointer}.pixel.on{background:#5ce1e6;box-shadow:0 0 10px #5ce1e688}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:.85rem}
+.small{font-size:.88rem}.badge{color:#081126;background:var(--gold);padding:3px 8px;border-radius:99px;font-weight:800}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">MISI MATEMATIKA • KELAS XI</div>
+ <h1>🚀 MATRIX SPACE</h1>
+ <div style="font-size:1.25rem;color:#c8d8ff">Belajar Petualangan Matriks</div>
+ <p>Jelajahi planet angka, pecahkan tantangan matriks, kumpulkan poin, lalu ciptakan karya seni digital dari susunan matriks!</p>
+ <div class="identity">Disusun oleh <b>Rosmiyati</b> · SMA Negeri 12 Pangkep</div>
+</header>
+<nav>
+ <a href="#petunjuk">Petunjuk</a><a href="#materi">Materi</a><a href="#lab">Laboratorium</a><a href="#misi">Kuis Misi</a><a href="#karya">Karya Digital</a>
+</nav>
+<main>
+<section class="card" id="petunjuk">
+<h2>🌌 Selamat datang, penjelajah!</h2>
+<p>Dalam petualangan ini, kamu akan menjadi penjelajah luar angkasa yang harus menguasai matriks untuk mengaktifkan mesin pesawat. Ikuti urutan kegiatan berikut.</p>
+<div class="grid">
+ <div class="tile"><strong>01 · Pelajari</strong><br>Baca materi dan contoh matriks.</div>
+ <div class="tile"><strong>02 · Coba</strong><br>Gunakan laboratorium operasi matriks.</div>
+ <div class="tile"><strong>03 · Taklukkan</strong><br>Jawab kuis untuk memperoleh skor.</div>
+ <div class="tile"><strong>04 · Ciptakan</strong><br>Buat karya seni piksel dari matriks.</div>
+</div>
+<p class="small muted">Tujuan belajar: siswa mampu menjelaskan konsep dan ordo matriks serta melakukan operasi penjumlahan, pengurangan, dan perkalian matriks sederhana.</p>
+</section>
+
+<section class="card" id="materi">
+<h2>📚 Pos 1 — Kenali Matriks</h2>
+<p><b>Matriks</b> adalah susunan bilangan atau elemen yang ditulis dalam baris dan kolom, serta diapit tanda kurung.</p>
+<div class="tile">
+ <p>Contoh:</p>
+ <div class="matrix" aria-label="contoh matriks"><span>2&nbsp;&nbsp; 4&nbsp;&nbsp; 1</span><span>3&nbsp;&nbsp; 5&nbsp;&nbsp; 7</span></div>
+ <p>Matriks tersebut memiliki <b>2 baris</b> dan <b>3 kolom</b>, sehingga ordonya adalah <span class="badge">2 × 3</span>.</p>
+</div>
+<div class="grid">
+ <div class="tile"><h3>Baris</h3><p>Susunan elemen secara mendatar (kiri ke kanan).</p></div>
+ <div class="tile"><h3>Kolom</h3><p>Susunan elemen secara tegak (atas ke bawah).</p></div>
+ <div class="tile"><h3>Ordo</h3><p>Ukuran matriks: banyak baris × banyak kolom.</p></div>
+ <div class="tile"><h3>Elemen</h3><p>Setiap bilangan yang berada di dalam matriks.</p></div>
+</div>
+<h3>Operasi dasar</h3>
+<ul>
+<li><b>Penjumlahan/pengurangan:</b> ordo kedua matriks harus sama. Operasikan elemen yang seletak.</li>
+<li><b>Perkalian:</b> banyak kolom matriks pertama harus sama dengan banyak baris matriks kedua. Kalikan baris dengan kolom, lalu jumlahkan hasilnya.</li>
+</ul>
+<div class="tile"><b>Contoh penjumlahan</b><br>
+[1  2] + [3  4] = [4  6]<br>
+[2  1] &nbsp;&nbsp; [1  5] &nbsp;&nbsp; [3  6]
+</div>
+</section>
+
+<section class="card" id="lab">
+<h2>🧪 Pos 2 — Laboratorium Matriks</h2>
+<p>Masukkan angka pada matriks A dan B. Tekan tombol untuk melihat hasil operasi.</p>
+<div class="grid">
+ <div><h3>Matriks A (2 × 2)</h3><div class="matrix" id="A"></div></div>
+ <div><h3>Matriks B (2 × 2)</h3><div class="matrix" id="B"></div></div>
+</div>
+<button onclick="calculate('+')">A + B</button><button onclick="calculate('-')">A − B</button><button onclick="calculate('*')">A × B</button>
+<div class="tile"><b>Hasil:</b><div class="result" id="calcResult">Hasil operasi akan tampil di sini.</div></div>
+<p class="small muted">Catatan: perkalian matriks menggunakan aturan baris dikali kolom.</p>
+</section>
+
+<section class="card" id="misi">
+<h2>🎯 Pos 3 — Kuis Misi Antariksa</h2>
+<p>Jawab semua pertanyaan. Setiap jawaban benar mendapat 20 poin.</p>
+<div id="quiz"></div>
+<button onclick="gradeQuiz()">Periksa Jawaban</button>
+<div id="feedback"></div>
+</section>
+
+<section class="card" id="karya">
+<h2>🎨 Pos 4 — Ciptakan Karya Digital: Pixel Matrix</h2>
+<p><b>Misi akhir:</b> buat gambar sederhana bertema luar angkasa dengan mengaktifkan kotak-kotak pada grid. Setiap kotak mewakili elemen matriks 0 atau 1.</p>
+<div class="art-wrap">
+ <div><div class="pixel-grid" id="pixels"></div><p class="small muted">Ketuk kotak untuk mengubah 0 menjadi 1.</p></div>
+ <div style="min-width:210px;flex:1">
+  <div class="tile"><b>Matriks karya (8 × 8)</b><div id="matrixText" class="small" style="white-space:pre-wrap;margin-top:8px"></div></div>
+  <button onclick="clearArt()">Bersihkan</button><button onclick="downloadArt()">Unduh karya PNG</button>
+  <p class="small muted">Ide: buat bintang, roket, planet, atau inisial nama. Simpan gambar dan lampirkan sebagai hasil proyek.</p>
+ </div>
+</div>
+<div class="tile" style="margin-top:15px"><b>Refleksi siswa</b><p class="small">1. Apa yang dimaksud dengan ordo matriks?<br>2. Mengapa penjumlahan matriks harus memiliki ordo yang sama?<br>3. Bagaimana matriks 0 dan 1 dapat membentuk gambar digital?</p></div>
+</section>
+<section class="card">
+<h2>🏁 Penutup Petualangan</h2>
+<p>Hebat, penjelajah! Kamu telah mempelajari konsep matriks, mencoba operasi, menyelesaikan kuis, dan membuat karya seni piksel. Matriks tidak hanya digunakan dalam matematika, tetapi juga dalam teknologi, pengolahan gambar, dan kecerdasan artifisial.</p>
+<p><b>Produk akhir:</b> satu gambar Pixel Matrix hasil kreasi siswa dalam format PNG.</p>
+</section>
+</main>
+<footer> MATRIX SPACE · Media Pembelajaran Interaktif Matematika Kelas XI<br>Rosmiyati — SMA Negeri 12 Pangkep</footer>
+<script>
+const make=(id,vals)=>{let el=document.getElementById(id);for(let i=0;i<2;i++)for(let j=0;j<2;j++){let x=document.createElement('input');x.type='number';x.value=vals[i][j];x.id=id+i+j;el.appendChild(x)}};
+make('A',[[1,2],[2,1]]);make('B',[[3,4],[1,5]]);
+function get(id){return [[0,1].map(j=>+document.getElementById(id+'0'+j).value),[0,1].map(j=>+document.getElementById(id+'1'+j).value)]}
+function calculate(op){let a=get('A'),b=get('B'),r;if(op==='+')r=a.map((row,i)=>row.map((v,j)=>v+b[i][j]));else if(op==='-')r=a.map((row,i)=>row.map((v,j)=>v-b[i][j]));else r=a.map((row,i)=>[row[0]*b[0][0]+row[1]*b[1][0],row[0]*b[0][1]+row[1]*b[1][1]]);document.getElementById('calcResult').textContent=r.map(row=>'[ '+row.join('   ')+' ]').join('\\n')}
+const qs=[
+ ['Ordo matriks dengan 3 baris dan 2 kolom adalah …',['2 × 3','3 × 2','3 + 2'],'1'],
+ ['Penjumlahan matriks dilakukan pada elemen yang …',['Seletak','Berbeda baris','Berbeda kolom'],'0'],
+ ['Syarat perkalian A × B adalah …',['Baris A = kolom B','Kolom A = baris B','Ordo harus selalu sama'],'1'],
+ ['Jika [1 2] + [3 4], baris hasilnya adalah …',['[4 6]','[3 8]','[2 2]'],'0'],
+ ['Dalam gambar piksel, angka 1 dapat menandakan …',['Piksel aktif','Piksel rusak','Tidak ada elemen'],'0']
+];
+let quiz=document.getElementById('quiz');
+qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML='<b>'+ (i+1)+'. '+q[0]+'</b>'+q[1].map((v,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+v+'</label>').join('');quiz.appendChild(d)});
+function gradeQuiz(){let score=0,answered=0;qs.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v){answered++;if(v.value===q[2])score+=20}});document.getElementById('feedback').textContent='Skor: '+score+'/100 · Terjawab: '+answered+'/5'+(answered<5?' · Lengkapi semua soal untuk hasil terbaik.':score>=80?' · Luar biasa, misi berhasil!':' · Terus berlatih, kamu pasti bisa!')}
+let pixels=Array(64).fill(0);let pg=document.getElementById('pixels');
+function renderArt(){pg.innerHTML='';pixels.forEach((v,i)=>{let b=document.createElement('button');b.className='pixel'+(v?' on':'');b.setAttribute('aria-label','piksel '+i);b.onclick=()=>{pixels[i]=1-pixels[i];renderArt()};pg.appendChild(b)});document.getElementById('matrixText').textContent=Array.from({length:8},(_,r)=>pixels.slice(r*8,r*8+8).join(' ')).join('\\n')}
+function clearArt(){pixels.fill(0);renderArt()}
+function downloadArt(){let c=document.createElement('canvas');c.width=640;c.height=640;let x=c.getContext('2d');x.fillStyle='#081126';x.fillRect(0,0,640,640);pixels.forEach((v,i)=>{if(v){x.fillStyle='#5ce1e6';x.fillRect((i%8)*80+3,Math.floor(i/8)*80+3,74,74)}});let a=document.createElement('a');a.download='Karya-Pixel-Matrix-Rosmiyati.png';a.href=c.toDataURL('image/png');a.click()}
+renderArt();
+</script>
+</body></html>
